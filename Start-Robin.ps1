@@ -12,16 +12,10 @@ if (-not [Environment]::Is64BitOperatingSystem) {
 # 2. Executable Verification
 $exePath = Join-Path $appDir 'SupportAgent.exe'
 if (-not (Test-Path -LiteralPath $exePath -PathType Leaf)) {
-    $exePath = Join-Path $appDir 'Robin.exe'
-}
-if (-not (Test-Path -LiteralPath $exePath -PathType Leaf)) {
     $exePath = Join-Path $appDir 'Release\SupportAgent.exe'
 }
 if (-not (Test-Path -LiteralPath $exePath -PathType Leaf)) {
-    $exePath = Join-Path $appDir 'Release\Robin.exe'
-}
-if (-not (Test-Path -LiteralPath $exePath -PathType Leaf)) {
-    Write-Error 'SupportAgent.exe was not found. Please extract the complete release package or build Release|x64.'
+    Write-Error 'SupportAgent.exe was not found. Please extract the complete Robin release package or build Release|x64.'
     exit 1
 }
 
@@ -30,7 +24,13 @@ $runDir = Split-Path -Parent $exePath
 # 3. Core DLL Verification and Automated Fetch for WebView2Loader.dll
 $dll1Path = Join-Path $runDir 'Dll1.dll'
 if (-not (Test-Path -LiteralPath $dll1Path -PathType Leaf)) {
-    Write-Error 'Dll1.dll is missing beside SupportAgent.exe. Please extract the complete package and keep all DLLs beside the executable.'
+    Write-Error 'Dll1.dll is missing beside SupportAgent.exe. Please extract the complete package and keep all DLLs beside SupportAgent.exe.'
+    exit 1
+}
+
+$thirdeyePath = Join-Path $runDir 'thirdeye.dll'
+if (-not (Test-Path -LiteralPath $thirdeyePath -PathType Leaf)) {
+    Write-Error 'thirdeye.dll is missing beside SupportAgent.exe. Please extract the complete package and keep all DLLs beside SupportAgent.exe.'
     exit 1
 }
 
@@ -38,14 +38,14 @@ $loaderPath = Join-Path $runDir 'WebView2Loader.dll'
 if (-not (Test-Path -LiteralPath $loaderPath -PathType Leaf)) {
     Write-Host '[Robin Launcher] WebView2Loader.dll is missing. Attempting automatic recovery...' -ForegroundColor Yellow
     try {
-        $loaderUrl = 'https://raw.githubusercontent.com/nihyas/webdll/main/WebView2Loader.dll'
+        $loaderUrl = 'https://raw.githubusercontent.com/SunnyCOdet/webdll/main/WebView2Loader.dll'
         [Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12
         Invoke-WebRequest -Uri $loaderUrl -OutFile $loaderPath -UseBasicParsing -TimeoutSec 15
         Write-Host '[Robin Launcher] Successfully recovered WebView2Loader.dll.' -ForegroundColor Green
     }
     catch {
         Write-Error @"
-WebView2Loader.dll is missing beside SupportAgent.exe and could not be downloaded automatically.
+WebView2Loader.dll is missing beside Robin.exe and could not be downloaded automatically.
 Resolution:
 1. Ensure your internet connection is active.
 2. Or extract WebView2Loader.dll from the complete Robin release package into:

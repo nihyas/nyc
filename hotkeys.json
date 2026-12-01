@@ -1,6 +1,6 @@
 {
     "chatHistory": {
-        "enabled": false
+        "enabled": true
     },
     "inspect": {
         "alt": false,
@@ -21,8 +21,8 @@
         "vk": 57
     },
     "send": {
-        "alt": true,
-        "ctrl": false,
+        "alt": false,
+        "ctrl": true,
         "shift": false,
         "vk": 13
     },

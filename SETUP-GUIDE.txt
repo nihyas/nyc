@@ -4,7 +4,7 @@ ROBIN - PORTABLE WINDOWS SETUP
 Supported system: Windows 10 or 11, x64, with a normal interactive desktop session and DirectX 11 support. This is a Windows desktop application, not a Docker app.
 
 INSTALL AND START (NO ADMIN INSTALLER)
-1. Copy this entire Robin-Share folder to the recipient's PC. If it came as a ZIP, right-click it in File Explorer and choose Extract All. Put the extracted folder somewhere the user can write, such as Desktop or Documents. Do not run it from inside the ZIP and keep all DLLs beside SupportAgent.exe.
+1. Copy this entire Robin-Share folder to the recipient's PC. If it came as a ZIP, right-click it in File Explorer and choose Extract All. Put the extracted folder somewhere the user can write, such as Desktop or Documents. Do not run it from inside the ZIP and keep all DLLs beside Robin.exe.
 2. Double-click Start-Robin.cmd. The launcher checks the main runtime files before starting Robin. The application requests standard user privileges (asInvoker).
 3. If the launcher says WebView2 Runtime is missing, download the Evergreen Bootstrapper from Microsoft's official page:
    https://developer.microsoft.com/en-us/microsoft-edge/webview2/
@@ -15,7 +15,7 @@ WHERE YOUR DATA GOES
 Chat history is saved under Desktop\Robin\chat-history in the Windows account running Robin. Do not send that folder when sharing the application. When the evidence-upload feature runs, it stores ZIP files in the private Robin Supabase Storage bucket for the signed-in account.
 
 IF IT DOES NOT START
-- Confirm Windows is x64 and the complete folder was extracted. Do not separate SupportAgent.exe from its DLL files.
+- Confirm Windows is x64 and the complete folder was extracted. Do not separate Robin.exe from its DLL files.
 - If login reports missing database setup, the publisher must run Robin's Supabase setup SQL and create your account.
 - If WebView2 installation or the app is blocked by organization policy, ask that PC's IT administrator. A portable package cannot override policy.
 - Features that interact with another program running as administrator may be limited by Windows security boundaries while Robin runs as a standard user.
